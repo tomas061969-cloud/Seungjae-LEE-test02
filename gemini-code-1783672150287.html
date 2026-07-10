@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Not Pretend Layout</title>
+<style>
+    /* 기본 초기화 */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    /* 100vw 배경 및 기본 설정 */
+    body {
+        width: 100vw;
+        height: 100vh;
+        background-image: url('back.jpg');
+        background-size: 100vw 100vh; /* 가로 100vw 강제, 세로 100vh 강제 */
+        background-position: center;
+        background-repeat: no-repeat;
+        background-color: #1a2a35; /* 배경 이미지 누락 시 대체 색상 */
+        color: #ffffff;
+        font-family: 'Times New Roman', serif;
+        overflow: hidden; /* 스크롤 방지 */
+        position: relative;
+    }
+
+    /* 텍스트 폰트 통일 및 링크 스타일 */
+    a { color: #ffffff; text-decoration: none; font-size: 11px; text-transform: uppercase; font-family: sans-serif; letter-spacing: 1px; }
+    h1 { font-size: 3.5rem; font-weight: normal; margin-bottom: 20px; }
+    p { font-size: 0.85rem; font-family: sans-serif; margin-bottom: 15px; color: #b3b3b3; }
+
+    /* 상단 네비게이션 (Flexbox) */
+    .nav-top {
+        position: absolute;
+        top: 0;
+        width: 100vw;
+        padding: 40px 50px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    .nav-top .left-links a, .nav-top .right-links a { margin-right: 30px; }
+    .nav-top .right-links { display: flex; align-items: center; }
+    
+    /* 좌측 세로 메뉴 */
+    .nav-left {
+        position: absolute;
+        top: 25%;
+        left: 50px;
+        display: flex;
+        flex-direction: column;
+        gap: 60px;
+    }
+
+    /* 우측 세로 메뉴 (회전 적용) */
+    .nav-right {
+        position: absolute;
+        top: 40%;
+        right: 20px;
+        transform: rotate(90deg);
+        display: flex;
+        gap: 40px;
+    }
+    .nav-right a { font-size: 10px; }
+
+    /* 중앙 그래픽 (붉은 직사각형, 가로 약 60mm 비율) */
+    .center-graphic {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        width: 12vw;
+        height: 65vh;
+        background-color: #d1413a;
+        z-index: 1;
+    }
+
+    /* 중앙 사람 이미지 배치용 요소 (배경 위, 박스 위) */
+    .person-image {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-30%, -20%);
+        z-index: 2;
+        /* 실제 인물 이미지가 있다면 여기에 배경으로 추가 */
+    }
+
+    /* 텍스트 콘텐츠 영역 */
+    .content-left {
+        position: absolute;
+        left: 10%;
+        top: 55%;
+        width: 25vw;
+        z-index: 3;
+    }
+    .content-right {
+        position: absolute;
+        left: 60%;
+        top: 35%;
+        width: 25vw;
+        z-index: 3;
+    }
+
+    /* 하단 푸터 영역 */
+    .footer-bottom {
+        position: absolute;
+        bottom: 0;
+        width: 100vw;
+        padding: 30px 50px;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+    }
+    .footer-bottom .social a { margin-right: 20px; }
+    .footer-bottom .categories { display: flex; flex-direction: column; gap: 15px; }
+</style>
+</head>
+<body>
+
+    <div class="nav-top">
+        <div class="left-links">
+            <a href="#">Men</a>
+            <a href="#">Women</a>
+            <a href="#">Collections</a>
+        </div>
+        <div class="right-links">
+            <a href="#">Search</a>
+            <a href="#">Account</a>
+            <a href="#">Menu</a>
+        </div>
+    </div>
+
+    <div class="nav-left">
+        <a href="#">About</a>
